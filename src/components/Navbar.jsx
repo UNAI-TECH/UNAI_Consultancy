@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import unaiLogo from '../assets/unai-logo.png';
 
 export default function Navbar({ onOpenBooking, onOpenSearch }) {
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,10 +15,45 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Prevent background page scrolling when Services dropdown or mobile menu is open
+  useEffect(() => {
+    if (activeDropdown || mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [activeDropdown, mobileOpen]);
+
+  // Close dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setActiveDropdown(null);
+      }
+    };
+    if (activeDropdown) {
+      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('touchstart', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
+  }, [activeDropdown]);
+
   const closeDropdown = () => setActiveDropdown(null);
+
+  const handleNavClick = () => {
+    setActiveDropdown(null);
+    setMobileOpen(false);
+  };
 
   return (
     <header
+      ref={headerRef}
       style={{
         position: 'sticky',
         top: 0,
@@ -34,9 +70,9 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
         backgroundColor: 'var(--primary-navy)',
         color: '#ffffff',
         fontSize: '0.775rem',
-        padding: '0.4rem 0'
+        padding: '0.4rem 2.5rem'
       }} className="navbar-top-strip">
-        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
             <span style={{ color: 'var(--accent-cyan)', fontWeight: 700 }}>A Division of UNAI TECH</span>
             <span style={{ opacity: 0.4 }}>|</span>
@@ -44,21 +80,31 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-            <a href="mailto:contact@unaiconsultancy.com" style={{ color: '#E2E8F0', textDecoration: 'none' }}>
+            <a href="mailto:contact@unaiconsultancy.com" onClick={handleNavClick} style={{ color: '#E2E8F0', textDecoration: 'none' }}>
               contact@unaiconsultancy.com
             </a>
             <span style={{ opacity: 0.4 }}>|</span>
-            <a href="#careers" style={{ color: '#E2E8F0', textDecoration: 'none' }}>Careers</a>
-            <a href="#blog" style={{ color: '#E2E8F0', textDecoration: 'none' }}>Blog</a>
+            <a href="#careers" onClick={handleNavClick} style={{ color: '#E2E8F0', textDecoration: 'none' }}>Careers</a>
+            <a href="#blog" onClick={handleNavClick} style={{ color: '#E2E8F0', textDecoration: 'none' }}>Blog</a>
           </div>
         </div>
       </div>
 
       {/* 2. Main Nav Bar */}
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '80px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '80px', padding: '0 2.5rem', width: '100%' }}>
         
-        {/* Brand Mark with Un.Ai Logo */}
-        <a href="#" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+        {/* Far Left Corner: Brand Logo (UnAi | CONSULTANCY SERVICES) */}
+        <a 
+          href="#" 
+          onClick={handleNavClick} 
+          style={{ 
+            textDecoration: 'none', 
+            display: 'flex', 
+            alignItems: 'center', 
+            gap: '0.85rem', 
+            flexShrink: 0 
+          }}
+        >
           <img 
             src={unaiLogo} 
             alt="UNAI Logo" 
@@ -69,73 +115,71 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
               display: 'block' 
             }} 
           />
-          <div style={{ display: 'flex', flexDirection: 'column', borderLeft: '1.5px solid var(--border-medium)', paddingLeft: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', borderLeft: '1.5px solid var(--border-medium)', paddingLeft: '0.85rem', height: '30px' }}>
             <span style={{
-              fontSize: '0.825rem',
+              fontSize: '0.875rem',
               fontFamily: 'var(--font-mono)',
               fontWeight: 800,
-              letterSpacing: '0.08em',
+              letterSpacing: '0.07em',
               textTransform: 'uppercase',
               color: 'var(--primary-navy)',
-              lineHeight: 1.2
+              lineHeight: 1,
+              whiteSpace: 'nowrap'
             }}>
               Consultancy Services
-            </span>
-            <span style={{ fontSize: '0.675rem', color: 'var(--secondary-indigo)', letterSpacing: '0.01em', fontWeight: 600 }}>
-              Transforming Ideas into Intelligent Solutions
             </span>
           </div>
         </a>
 
-        {/* Desktop Links */}
-        <nav style={{ display: 'none', alignItems: 'center', gap: '1.75rem', height: '100%' }} className="desktop-menu">
-          <a href="#home" style={mainNavLinkStyle}>Home</a>
-          <a href="#about" style={mainNavLinkStyle}>About Us</a>
+        {/* Navigation Links (Arranged across available horizontal space after logo) */}
+        <nav 
+          style={{ 
+            display: 'none', 
+            alignItems: 'center', 
+            justifyContent: 'space-evenly', 
+            flex: 1, 
+            margin: '0 2.5rem',
+            height: '100%' 
+          }} 
+          className="desktop-menu"
+        >
+          <a href="#home" onClick={handleNavClick} style={mainNavLinkStyle}>Home</a>
+          <a href="#about" onClick={handleNavClick} style={mainNavLinkStyle}>About Us</a>
           
           {/* Services Dropdown */}
           <div 
             style={navItemStyle}
             onMouseEnter={() => setActiveDropdown('services')}
           >
-            <a href="#services" style={activeDropdown === 'services' ? navActiveLinkStyle : mainNavLinkStyle}>
+            <a 
+              href="#services" 
+              onClick={(e) => {
+                if (activeDropdown === 'services') {
+                  closeDropdown();
+                } else {
+                  setActiveDropdown('services');
+                }
+              }} 
+              style={activeDropdown === 'services' ? navActiveLinkStyle : mainNavLinkStyle}
+            >
               Services ▾
             </a>
           </div>
 
-          <a href="#industries" style={mainNavLinkStyle}>Industries</a>
-          <a href="#case-studies" style={mainNavLinkStyle}>Case Studies</a>
-          <a href="#testimonials" style={mainNavLinkStyle}>Testimonials</a>
-          <a href="#blog" style={mainNavLinkStyle}>Blog</a>
-          <a href="#careers" style={mainNavLinkStyle}>Careers</a>
-          <a href="#contact" style={mainNavLinkStyle}>Contact</a>
+          <a href="#industries" onClick={handleNavClick} style={mainNavLinkStyle}>Industries</a>
+          <a href="#case-studies" onClick={handleNavClick} style={mainNavLinkStyle}>Case Studies</a>
+          <a href="#testimonials" onClick={handleNavClick} style={mainNavLinkStyle}>Testimonials</a>
+          <a href="#blog" onClick={handleNavClick} style={mainNavLinkStyle}>Blog</a>
+          <a href="#careers" onClick={handleNavClick} style={mainNavLinkStyle}>Careers</a>
+          <a href="#contact" onClick={handleNavClick} style={mainNavLinkStyle}>Contact</a>
         </nav>
 
-        {/* Actions */}
-        <div style={{ display: 'none', alignItems: 'center', gap: '1rem' }} className="desktop-cta">
+        {/* Far Right Corner: CTA Button */}
+        <div style={{ display: 'none', alignItems: 'center', flexShrink: 0 }} className="desktop-cta">
           <button
-            onClick={onOpenSearch}
-            aria-label="Search UNAI"
-            style={{
-              background: 'none',
-              border: '1px solid var(--border-medium)',
-              borderRadius: 'var(--radius-sm)',
-              padding: '0.5rem 0.75rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              color: 'var(--text-gray)',
-              fontSize: '0.825rem',
-              cursor: 'pointer'
-            }}
-          >
-            <span>Search</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--secondary-indigo)', fontWeight: 700 }}>⌘K</span>
-          </button>
-
-          <button
-            onClick={() => onOpenBooking('General Consultation')}
+            onClick={() => { handleNavClick(); onOpenBooking('General Consultation'); }}
             className="btn-unai btn-unai-primary"
-            style={{ padding: '0.65rem 1.35rem', fontSize: '0.85rem' }}
+            style={{ padding: '0.65rem 1.35rem', fontSize: '0.85rem', whiteSpace: 'nowrap' }}
           >
             Book Free Consultation
           </button>
@@ -170,6 +214,8 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
             top: '100%',
             left: 0,
             width: '100%',
+            maxHeight: 'calc(100vh - 90px)',
+            overflowY: 'auto',
             backgroundColor: '#ffffff',
             borderTop: '3px solid var(--secondary-indigo)',
             borderBottom: '1px solid var(--border-medium)',
@@ -179,7 +225,6 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
           }}
           className="animate-in"
           onMouseEnter={() => setActiveDropdown('services')}
-          onMouseLeave={closeDropdown}
         >
           <div className="container">
             <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr 1fr', gap: '2.5rem' }}>
@@ -192,7 +237,7 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
                 <p style={{ fontSize: '0.875rem', color: 'var(--text-gray)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
                   From startup incubation to enterprise AI adoption, we deliver strategy, software engineering, marketing, and operational excellence.
                 </p>
-                <a href="#services" onClick={closeDropdown} className="btn-unai-link">
+                <a href="#services" onClick={handleNavClick} className="btn-unai-link">
                   View Full Services Breakdown →
                 </a>
               </div>
@@ -200,30 +245,30 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
               <div>
                 <div style={megaMenuHeading}>Technology & Engineering</div>
                 <ul style={megaMenuList}>
-                  <li><a href="#services" onClick={closeDropdown} style={megaMenuLink}>01. Software Development</a></li>
-                  <li><a href="#services" onClick={closeDropdown} style={megaMenuLink}>02. IT Consulting & Digital Transformation</a></li>
-                  <li><a href="#services" onClick={closeDropdown} style={megaMenuLink}>06. Data Analytics & Business Intelligence</a></li>
-                  <li><a href="#services" onClick={closeDropdown} style={{ ...megaMenuLink, color: 'var(--secondary-indigo)', fontWeight: 700 }}>10. AI & Innovation Consulting [Premium]</a></li>
+                  <li><a href="#services" onClick={handleNavClick} style={megaMenuLink}>01. Software Development</a></li>
+                  <li><a href="#services" onClick={handleNavClick} style={megaMenuLink}>02. IT Consulting & Digital Transformation</a></li>
+                  <li><a href="#services" onClick={handleNavClick} style={megaMenuLink}>06. Data Analytics & Business Intelligence</a></li>
+                  <li><a href="#services" onClick={handleNavClick} style={{ ...megaMenuLink, color: 'var(--secondary-indigo)', fontWeight: 700 }}>10. AI & Innovation Consulting [Premium]</a></li>
                 </ul>
               </div>
 
               <div>
                 <div style={megaMenuHeading}>Strategy & Growth</div>
                 <ul style={megaMenuList}>
-                  <li><a href="#services" onClick={closeDropdown} style={megaMenuLink}>03. Business & Strategy Consulting</a></li>
-                  <li><a href="#services" onClick={closeDropdown} style={megaMenuLink}>04. Digital Marketing Services</a></li>
-                  <li><a href="#services" onClick={closeDropdown} style={megaMenuLink}>08. Financial & Risk Consulting</a></li>
-                  <li><a href="#services" onClick={closeDropdown} style={megaMenuLink}>09. Operations Consulting</a></li>
+                  <li><a href="#services" onClick={handleNavClick} style={megaMenuLink}>03. Business & Strategy Consulting</a></li>
+                  <li><a href="#services" onClick={handleNavClick} style={megaMenuLink}>04. Digital Marketing Services</a></li>
+                  <li><a href="#services" onClick={handleNavClick} style={megaMenuLink}>08. Financial & Risk Consulting</a></li>
+                  <li><a href="#services" onClick={handleNavClick} style={megaMenuLink}>09. Operations Consulting</a></li>
                 </ul>
               </div>
 
               <div>
                 <div style={megaMenuHeading}>People & Careers</div>
                 <ul style={megaMenuList}>
-                  <li><a href="#services" onClick={closeDropdown} style={megaMenuLink}>05. Interview Training & Career Services</a></li>
-                  <li><a href="#services" onClick={closeDropdown} style={megaMenuLink}>07. HR & Recruitment Consulting</a></li>
-                  <li><a href="#case-studies" onClick={closeDropdown} style={megaMenuLink}>Client Portfolio & Case Studies</a></li>
-                  <li><a href="#careers" onClick={closeDropdown} style={megaMenuLink}>Join Our Team</a></li>
+                  <li><a href="#services" onClick={handleNavClick} style={megaMenuLink}>05. Interview Training & Career Services</a></li>
+                  <li><a href="#services" onClick={handleNavClick} style={megaMenuLink}>07. HR & Recruitment Consulting</a></li>
+                  <li><a href="#case-studies" onClick={handleNavClick} style={megaMenuLink}>Client Portfolio & Case Studies</a></li>
+                  <li><a href="#careers" onClick={handleNavClick} style={megaMenuLink}>Join Our Team</a></li>
                 </ul>
               </div>
 
@@ -286,11 +331,13 @@ const navItemStyle = {
 const mainNavLinkStyle = {
   color: 'var(--primary-navy)',
   textDecoration: 'none',
-  fontSize: '0.9rem',
+  fontSize: '0.85rem',
   fontWeight: 600,
-  padding: '0.5rem 0.2rem',
+  letterSpacing: '0.01em',
+  padding: '0.5rem 0.15rem',
   borderBottom: '2px solid transparent',
-  transition: 'all var(--transition-fast)'
+  transition: 'all var(--transition-fast)',
+  whiteSpace: 'nowrap'
 };
 
 const navActiveLinkStyle = {
