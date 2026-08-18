@@ -1,0 +1,220 @@
+import React, { useState } from 'react';
+
+const faqList = [
+  {
+    q: 'What services does UNAI Consultancy provide?',
+    a: 'We provide 10 end-to-end consulting practices: Software Development, IT Consulting, Business Strategy, Digital Marketing, Interview Training, Data Analytics, HR & Recruitment, Financial/Risk Consulting, Operations, and AI & Innovation Consulting.'
+  },
+  {
+    q: 'How does the consultation booking work?',
+    a: 'You can book a 30-minute free discovery call directly through our site. Our consultants review your goals and provide an actionable strategy roadmap.'
+  },
+  {
+    q: 'Where is UNAI Consultancy located?',
+    a: 'Our headquarters is located in Chennai, Tamil Nadu, India, serving clients across India and globally as a division of UNAI TECH.'
+  }
+];
+
+export default function FloatingWidgets({ onOpenBooking }) {
+  const [chatOpen, setChatOpen] = useState(false);
+  const [messages, setMessages] = useState([
+    { sender: 'bot', text: 'Hello! I am the UNAI AI Assistant. How can we accelerate your business or career goals today?' }
+  ]);
+  const [inputText, setInputText] = useState('');
+
+  const handleSendMessage = (e) => {
+    e.preventDefault();
+    if (!inputText.trim()) return;
+
+    const userMsg = { sender: 'user', text: inputText };
+    setMessages((prev) => [...prev, userMsg]);
+    setInputText('');
+
+    setTimeout(() => {
+      let botReply = "Thank you for reaching out! A UNAI consultant can dive deeper into your requirements. Would you like to schedule a free 30-minute discovery session?";
+      const lower = userMsg.text.toLowerCase();
+      if (lower.includes('service') || lower.includes('software') || lower.includes('ai') || lower.includes('app')) {
+        botReply = "We specialize in custom web/mobile apps, AI agent integration, and IT digital transformation. Let's schedule a scoping call!";
+      } else if (lower.includes('price') || lower.includes('cost') || lower.includes('budget')) {
+        botReply = "Our pricing is tailored by project scope. We offer flexible models for early startups, SMEs, and enterprises.";
+      } else if (lower.includes('job') || lower.includes('career') || lower.includes('hiring')) {
+        botReply = "We have open positions in Development, AI/ML, Marketing, and Sales. Check our Careers section or apply directly!";
+      }
+
+      setMessages((prev) => [...prev, { sender: 'bot', text: botReply }]);
+    }, 600);
+  };
+
+  return (
+    <>
+      {/* Floating WhatsApp Button (Section 13.4) */}
+      <a
+        href="https://wa.me/919876543210?text=Hi%2C%20I%20found%20UNAI%20Consultancy%20Services%20online%20and%20I%27d%20like%20to%20know%20more."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with UNAI on WhatsApp"
+        style={{
+          position: 'fixed',
+          bottom: '24px',
+          left: '24px',
+          zIndex: 150,
+          backgroundColor: '#25D366',
+          color: '#ffffff',
+          width: '56px',
+          height: '56px',
+          borderRadius: '50%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: '1.75rem',
+          boxShadow: '0 4px 16px rgba(37, 211, 102, 0.4)',
+          textDecoration: 'none',
+          transition: 'all var(--transition-fast)'
+        }}
+      >
+        💬
+      </a>
+
+      {/* Floating AI Chatbot Assistant (Section 13.1) */}
+      <div style={{ position: 'fixed', bottom: '24px', right: '24px', zIndex: 150 }}>
+        
+        {/* Chat Toggle Button */}
+        {!chatOpen ? (
+          <button
+            onClick={() => setChatOpen(true)}
+            aria-label="Open AI Assistant"
+            style={{
+              backgroundColor: 'var(--primary-navy)',
+              color: '#ffffff',
+              padding: '0.85rem 1.4rem',
+              borderRadius: 'var(--radius-full)',
+              border: '1.5px solid var(--secondary-indigo)',
+              boxShadow: 'var(--shadow-lift)',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.65rem',
+              fontSize: '0.9rem',
+              fontWeight: 700
+            }}
+          >
+            <span style={{ fontSize: '1.1rem' }}>⚡</span>
+            <span>UNAI AI Assistant</span>
+          </button>
+        ) : (
+          /* Chat Window */
+          <div style={{
+            width: '360px',
+            height: '480px',
+            backgroundColor: '#ffffff',
+            borderRadius: 'var(--radius-md)',
+            border: '1px solid var(--border-medium)',
+            boxShadow: 'var(--shadow-lift)',
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden'
+          }} className="animate-in">
+            
+            {/* Header */}
+            <div style={{
+              padding: '1rem 1.25rem',
+              backgroundColor: 'var(--primary-navy)',
+              color: '#ffffff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between'
+            }}>
+              <div>
+                <div style={{ fontSize: '0.95rem', fontWeight: 800 }}>UNAI AI Assistant</div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--accent-cyan)' }}>Online · Instant Service Qualification</div>
+              </div>
+              <button
+                onClick={() => setChatOpen(false)}
+                style={{ background: 'none', border: 'none', color: '#ffffff', fontSize: '1.1rem', cursor: 'pointer' }}
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Message Area */}
+            <div style={{ flex: 1, padding: '1rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              {messages.map((m, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    alignSelf: m.sender === 'user' ? 'flex-end' : 'flex-start',
+                    backgroundColor: m.sender === 'user' ? 'var(--secondary-indigo)' : 'var(--bg-offwhite)',
+                    color: m.sender === 'user' ? '#ffffff' : 'var(--text-rich-dark)',
+                    padding: '0.75rem 1rem',
+                    borderRadius: 'var(--radius-sm)',
+                    maxWidth: '85%',
+                    fontSize: '0.875rem',
+                    lineHeight: 1.45,
+                    boxShadow: 'var(--shadow-sm)'
+                  }}
+                >
+                  {m.text}
+                </div>
+              ))}
+
+              {/* Quick Actions in Chat */}
+              <div style={{ marginTop: '0.5rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                <button
+                  onClick={() => onOpenBooking('Chat Discovery Call')}
+                  style={{
+                    padding: '0.45rem 0.75rem',
+                    backgroundColor: 'rgba(79, 70, 229, 0.08)',
+                    border: '1px solid var(--secondary-indigo)',
+                    borderRadius: 'var(--radius-sm)',
+                    fontSize: '0.775rem',
+                    color: 'var(--secondary-indigo)',
+                    cursor: 'pointer',
+                    fontWeight: 700,
+                    textAlign: 'left'
+                  }}
+                >
+                  📅 Book Free 30-Min Discovery Call
+                </button>
+              </div>
+            </div>
+
+            {/* Input Form */}
+            <form onSubmit={handleSendMessage} style={{ padding: '0.75rem', borderTop: '1px solid var(--border-light)', display: 'flex', gap: '0.5rem' }}>
+              <input
+                type="text"
+                placeholder="Ask a question..."
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                style={{
+                  flex: 1,
+                  padding: '0.55rem 0.75rem',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--border-medium)',
+                  fontSize: '0.85rem',
+                  outline: 'none'
+                }}
+              />
+              <button
+                type="submit"
+                style={{
+                  backgroundColor: 'var(--primary-navy)',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: 'var(--radius-sm)',
+                  padding: '0.55rem 0.85rem',
+                  fontWeight: 700,
+                  fontSize: '0.85rem',
+                  cursor: 'pointer'
+                }}
+              >
+                Send
+              </button>
+            </form>
+
+          </div>
+        )}
+
+      </div>
+    </>
+  );
+}

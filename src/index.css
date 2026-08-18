@@ -1,0 +1,224 @@
+:root {
+  /* PDF Design System: UNAI TECH Inspired Color Palette */
+  --primary-navy: #0B0F2F;
+  --secondary-indigo: #4F46E5;
+  --accent-cyan: #06B6D4;
+  --bg-offwhite: #F8FAFC;
+  --bg-white: #FFFFFF;
+  --text-rich-dark: #0F172A;
+  --text-body: #334155;
+  --text-gray: #64748B;
+  --border-light: #E2E8F0;
+  --border-medium: #CBD5E1;
+
+  --unai-gradient: linear-gradient(135deg, #0B0F2F 0%, #1E1B4B 50%, #4F46E5 100%);
+  --indigo-cyan-gradient: linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%);
+  --navy-glow-gradient: linear-gradient(135deg, rgba(11, 15, 47, 0.04) 0%, rgba(79, 70, 229, 0.08) 100%);
+
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-mono: 'Space Grotesk', monospace;
+
+  --shadow-sm: 0 1px 3px rgba(11, 15, 47, 0.06);
+  --shadow-md: 0 4px 20px -2px rgba(11, 15, 47, 0.08), 0 2px 6px -1px rgba(11, 15, 47, 0.04);
+  --shadow-lg: 0 12px 32px -4px rgba(11, 15, 47, 0.12), 0 4px 12px -2px rgba(11, 15, 47, 0.06);
+  --shadow-lift: 0 20px 48px -8px rgba(11, 15, 47, 0.16);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-offwhite);
+  color: var(--text-rich-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--primary-navy);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+p {
+  color: var(--text-body);
+  font-size: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+}
+
+.section-padding {
+  padding: 5.5rem 0;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 3.5rem 0;
+  }
+}
+
+/* Badge / Section Tag */
+.unai-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--secondary-indigo);
+  background: rgba(79, 70, 229, 0.08);
+  border: 1px solid rgba(79, 70, 229, 0.15);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1rem;
+}
+
+.unai-section-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800;
+  color: var(--primary-navy);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.85rem;
+  line-height: 1.15;
+}
+
+.unai-section-desc {
+  font-size: 1.1rem;
+  color: var(--text-gray);
+  max-width: 720px;
+  line-height: 1.65;
+}
+
+/* Button System */
+.btn-unai {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  font-family: var(--font-sans);
+  border: 1px solid transparent;
+}
+
+.btn-unai-primary {
+  background: var(--unai-gradient);
+  color: #ffffff;
+  border-color: var(--primary-navy);
+  box-shadow: 0 4px 14px rgba(11, 15, 47, 0.2);
+}
+
+.btn-unai-primary:hover {
+  background: linear-gradient(135deg, #070a20 0%, #151336 50%, #4338ca 100%);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+.btn-unai-secondary {
+  background-color: #ffffff;
+  color: var(--primary-navy);
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-unai-secondary:hover {
+  background-color: var(--bg-offwhite);
+  border-color: var(--secondary-indigo);
+  color: var(--secondary-indigo);
+  transform: translateY(-1px);
+}
+
+.btn-unai-cyan {
+  background: var(--indigo-cyan-gradient);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(6, 182, 212, 0.25);
+}
+
+.btn-unai-cyan:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-unai-link {
+  background: none;
+  border: none;
+  color: var(--secondary-indigo);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-unai-link:hover {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+}
+
+/* Card Styles */
+.unai-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 2.25rem;
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.unai-card:hover {
+  border-color: rgba(79, 70, 229, 0.35);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
