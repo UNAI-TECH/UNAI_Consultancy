@@ -65,13 +65,15 @@ export default function BlogSection({ onOpenBooking }) {
         </div>
 
         {/* Category Filter */}
-        <div style={{
-          display: 'flex',
-          gap: '0.65rem',
-          overflowX: 'auto',
-          paddingBottom: '0.75rem',
-          marginBottom: '3rem'
-        }}>
+        <div 
+          className="blog-category-filters"
+          style={{
+            display: 'flex',
+            gap: '0.65rem',
+            flexWrap: 'wrap',
+            marginBottom: '3rem'
+          }}
+        >
           {categories.map((cat) => {
             const isSelected = activeCategory === cat;
             return (
@@ -97,6 +99,14 @@ export default function BlogSection({ onOpenBooking }) {
             );
           })}
         </div>
+
+        <style>{`
+          @media (max-width: 600px) {
+            .blog-category-filters {
+              justify-content: center !important;
+            }
+          }
+        `}</style>
 
         {/* Articles Grid */}
         <div style={{

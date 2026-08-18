@@ -72,13 +72,7 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
         fontSize: '0.775rem',
         padding: '0.4rem 2.5rem'
       }} className="navbar-top-strip">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-            <span style={{ color: 'var(--accent-cyan)', fontWeight: 700 }}>A Division of UNAI TECH</span>
-            <span style={{ opacity: 0.4 }}>|</span>
-            <span style={{ color: '#E2E8F0' }}>Chennai, Tamil Nadu, India</span>
-          </div>
-
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
             <a href="mailto:contact@unaiconsultancy.com" onClick={handleNavClick} style={{ color: '#E2E8F0', textDecoration: 'none' }}>
               contact@unaiconsultancy.com
@@ -91,12 +85,13 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
       </div>
 
       {/* 2. Main Nav Bar */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '80px', padding: '0 2.5rem', width: '100%' }}>
+      <div className="main-navbar-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '80px', padding: '0 2.5rem', width: '100%' }}>
         
         {/* Far Left Corner: Brand Logo (UnAi | CONSULTANCY SERVICES) */}
         <a 
           href="#" 
           onClick={handleNavClick} 
+          className="brand-logo-link"
           style={{ 
             textDecoration: 'none', 
             display: 'flex', 
@@ -108,6 +103,7 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
           <img 
             src={unaiLogo} 
             alt="UNAI Logo" 
+            className="brand-logo-img"
             style={{ 
               height: '38px', 
               width: 'auto', 
@@ -115,8 +111,8 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
               display: 'block' 
             }} 
           />
-          <div style={{ display: 'flex', alignItems: 'center', borderLeft: '1.5px solid var(--border-medium)', paddingLeft: '0.85rem', height: '30px' }}>
-            <span style={{
+          <div className="brand-title-box" style={{ display: 'flex', alignItems: 'center', borderLeft: '1.5px solid var(--border-medium)', paddingLeft: '0.85rem', height: '30px' }}>
+            <span className="brand-title-text" style={{
               fontSize: '0.875rem',
               fontFamily: 'var(--font-mono)',
               fontWeight: 800,
@@ -315,6 +311,27 @@ export default function Navbar({ onOpenBooking, onOpenSearch }) {
         @media (max-width: 1023px) {
           .navbar-top-strip { display: none !important; }
           .mobile-btn { display: block !important; }
+          .main-navbar-container { padding: 0 1.25rem !important; }
+        }
+        @media (max-width: 768px) {
+          .brand-logo-link {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 0.15rem !important;
+          }
+          .brand-logo-img {
+            height: 30px !important;
+          }
+          .brand-title-box {
+            border-left: none !important;
+            padding-left: 0 !important;
+            height: auto !important;
+          }
+          .brand-title-text {
+            font-size: 0.65rem !important;
+            letter-spacing: 0.08em !important;
+            line-height: 1 !important;
+          }
         }
       `}</style>
     </header>

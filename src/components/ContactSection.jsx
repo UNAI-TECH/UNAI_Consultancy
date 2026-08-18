@@ -47,7 +47,7 @@ export default function ContactSection() {
         }} className="contact-grid">
           
           {/* Contact Form (Section 11.2) */}
-          <div className="unai-card" style={{ padding: '2.5rem' }}>
+          <div className="unai-card contact-card-box" style={{ padding: '2.5rem' }}>
             {!submitted ? (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 
@@ -237,7 +237,7 @@ export default function ContactSection() {
           {/* Contact Details & Map (Section 11.3 & 11.4) */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             
-            <div className="unai-card" style={{ padding: '2.25rem' }}>
+            <div className="unai-card contact-card-box" style={{ padding: '2.25rem' }}>
               <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--primary-navy)', marginBottom: '1.5rem' }}>
                 Contact Information
               </h3>
@@ -326,11 +326,17 @@ export default function ContactSection() {
         @media (max-width: 900px) {
           .contact-grid {
             grid-template-columns: 1fr !important;
+            gap: 2rem !important;
           }
         }
         @media (max-width: 600px) {
           .form-two-col {
             grid-template-columns: 1fr !important;
+          }
+          .contact-card-box {
+            padding: 1.35rem 1.15rem !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
           }
         }
       `}</style>

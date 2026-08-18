@@ -18,12 +18,6 @@ export default function Hero({ onOpenBooking }) {
 
       <div className="container" style={{ padding: '5rem 2rem 4rem', position: 'relative', zIndex: 1 }}>
         <div style={{ maxWidth: '880px' }}>
-          
-          <div className="unai-tag">
-            <span>A Division of UNAI TECH</span>
-            <span style={{ opacity: 0.4 }}>/</span>
-            <span>Corporate Consulting</span>
-          </div>
 
           <h1 style={{
             fontSize: 'clamp(2.4rem, 4.8vw, 4.1rem)',

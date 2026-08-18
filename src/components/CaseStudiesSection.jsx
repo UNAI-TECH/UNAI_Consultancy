@@ -73,17 +73,21 @@ export default function CaseStudiesSection({ onOpenBooking }) {
         </div>
 
         {/* Filter Bar (All | Software | Marketing | AI | Strategy) */}
-        <div style={{
-          display: 'flex',
-          gap: '0.75rem',
-          flexWrap: 'wrap',
-          marginBottom: '3rem'
-        }}>
+        <div 
+          className="case-study-filters"
+          style={{
+            display: 'flex',
+            gap: '0.75rem',
+            flexWrap: 'wrap',
+            marginBottom: '3rem'
+          }}
+        >
           {['All', 'Software', 'Marketing', 'AI', 'Strategy'].map((filter) => {
             const isActive = activeFilter === filter;
             return (
               <button
                 key={filter}
+                className="filter-pill-btn"
                 onClick={() => setActiveFilter(filter)}
                 style={{
                   padding: '0.65rem 1.35rem',
@@ -103,6 +107,19 @@ export default function CaseStudiesSection({ onOpenBooking }) {
             );
           })}
         </div>
+
+        <style>{`
+          @media (max-width: 600px) {
+            .case-study-filters {
+              justify-content: center !important;
+              gap: 0.6rem !important;
+            }
+            .filter-pill-btn {
+              padding: 0.55rem 1.1rem !important;
+              fontSize: 0.825rem !important;
+            }
+          }
+        `}</style>
 
         {/* Case Studies Grid */}
         <div style={{
